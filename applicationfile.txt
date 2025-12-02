@@ -1,0 +1,89 @@
+server.port:8989
+ 
+DB_DRIVER=org.postgresql.Driver
+JDBC_URL=jdbc:postgresql://uccmom-uat-db.cnvnstenjzlv.ap-south-1.rds.amazonaws.com:5432/cholamsuat
+DBUSER_NAME=uniserve
+DBPASSWORD=5BE11333EA14B31BC34B30266C
+ 
+hikari_cachePrepStmts=true
+hikari_prepStmtCacheSize=250
+hikari_prepStmtCacheSqlLimit=2048
+hikari_maximumPoolSize=50
+hikari_minimumIdle=15
+hikari_IdleTimeout=10
+hikari_maxLifetime=20
+hikari_connectionTestQuery=SELECT 1
+hikari_driver_jdbc4_support=no
+SCHEMA_NAME=uniserve
+ 
+LOGS_PATH=/app/AppLogs/StmtSearchLogs/statementGeneration
+LOGS_PATTERN=%d{dd MMM yyyy HH:mm:ss.SSS} %-5p [%t] : %m : %n
+LOGS_LEVEL =debug
+#FILE SIZE IN MB
+LOGFILE_MAXSIZE = 10000KB
+LOGS_FOLDER_PATTERN = $${date:yyyy-MM-dd}/statementeneration_$$RN$$_I%i_%d{yyyy-MM-dd-HH}.log
+ 
+ 
+file.path=/data/IP/
+fileExtension=.json
+DATE_TIME_FORMAT=yyyyMMddHHmmssSSS
+ 
+authorization.token=Chola@44!#$
+aesKey=J/PYjc1ftDFK5+77U1PB80v2TamokGap5yCIP2YI6tQ=
+iv=gaOr3uvhZEwFeSbRHwlHcg==
+tokenExpiredmsg=Expired token
+tokenExpireInSeconds=3600
+ 
+ 
+JOB_PACKET_REGEN_NO= -T /A -A:/D -JS:<<INPUT_FILE>> -V:0 -K:V1~<<k1>>;V2~<<k2>>;V3~<<k3>>;V4~<<k4>>;V5~<<k5>>;V6~<<k6>>;V7~<<k7>>;V8~<<k8>>;V9~<<k9>>;V10~<<k10>>;V11~<<k11>>;-O:<<TEMPLATE_NAME>> -D:1 -C:PROCESS -P:102 -FLGS:2
+JOB_PACKET_REGEN_YES= -T /A -A:/D -JS:<<INPUT_FILE>> -V:<<VERSION>> -K:V1~<<k1>>;V2~<<k2>>;V3~<<k3>>;V4~<<k4>>;V5~<<k5>>;V6~<<k6>>;V7~<<k7>>;V8~<<k8>>;V9~<<k9>>;V10~<<k10>>;V11~<<k11>>;-O:<<TEMPLATE_NAME>> -D:1 -C:PROCESS -P:102 -FLGS:2
+ 
+SELECT_TEMPLATE_REGEN_NO=SELECT TEMPLATENAME  FROM <<SCHEMA_NAME>>.TEMPLATE_MAP WHERE  COVERCOMBINATION = ? AND PRODUCTNAME = ?
+SELECT_TEMPLATE_REGEN_YES=SELECT  DATA1  FROM <<SCHEMA_NAME>>.comm_master_active WHERE job_key=? AND int_jobid = ?
+AUDIT_INFO=INSERT INTO <<SCHEMA_NAME>>.STATEMENT_GENERATION_MASTER (coverCombination, productName, productCode, policyNo, status, errorCode, comments, fileName , jobId, requestDateTime,channelType,correlationId) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ 
+ 
+ATN_USERNAME=Administrator
+ATN_PASSWORD=Fortune
+ATN_IP=10.107.48.58
+ATN_PORT=2005
+PMS_TOKEN_WAIT_TIME=180
+CLOUD_ORG_ID=0
+TIME_OUT=60
+CONNECTION_POOLSIZE=20
+ 
+ 
+#UPDATE_TOKEN_INFO=UPDATE <<SCHEMA_NAME>>.accesstoken_store SET token_status=1 where access_token=?
+#VALIDATE_TOKEN_INFO=SELECT token_expiry_time FROM <<SCHEMA_NAME>>.accesstoken_store where access_token=? and token_status=?
+ 
+Uniserve.ResponseHeader.xframeoptions.Value=sameorigin
+Uniserve.ReferrePolicy.Value=same-origin
+Uniserve.CSP.HeaderName=Content-Security-Policy
+Uniserve.ResponseHeader.CSP.Value = default-src 'self' http://192.168.0.100:6079;script-src 'self' 'unsafe-inline' 'unsafe-eval';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';connect-src 'self';object-src 'none';media-src 'self';frame-ancestors 'self';frame-src 'self';sandbox allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-top-navigation allow-downloads
+Uniserve.ResponseHeader.permissionpolicy.key=Permission-Policy
+Uniserve.ResponseHeader.permissionpolicy.Value=geolocation=(self), camera=(), microphone=()
+Uniserve.ResponseHeader.accessControlAllowMethod.key=Access-Control-Allow-Methods
+Uniserve.ResponseHeader.accessControlAllowMethod.Value = GET, POST
+Uniserve.ResponseHeader.AccessControlAllowOrigin.Value = sameorigin
+Uniserve.ResponseHeader.SameSite.Value = strict
+ 
+ 
+management.endpoints.web.exposure.include=*
+management.endpoint.health.show-details=always
+ 
+management.health.circuitbreakers.enabled=true
+management.health.ratelimiters.enabled=true
+resilience4j.circuitbreaker.configs.default.registerHealthIndicator=true
+resilience4j.ratelimiter.configs.instances.registerHealthIndicator=true
+ 
+ 
+Time window of 60 seconds
+resilience4j.ratelimiter.instances.submitBulkheadApi.limitRefreshPeriod=60s
+5 calls allowed
+resilience4j.ratelimiter.instances.submitBulkheadApi.limitForPeriod=7
+Fail immediately without any delay
+resilience4j.ratelimiter.instances.submitBulkheadApi.timeoutDuration=0s
+resilience4j.ratelimiter.instances.submitBulkheadApi.registerHealthIndicator=true
+resilience4j.ratelimiter.instances.submitBulkheadApi.eventConsumerBufferSize=10
+ 
+RATE_LIMITER_ERROR_MESSAGE=TOO_MANY_REQUESTS
